@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://nap5k.com 'unsafe-inline'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; connect-src https://dlpltvlemrmnilsflofn.supabase.co https://nap5k.com;">
+<meta name="monetag" content="4cc4e2817ac4d12a16ad7e06510e1447">
+<title>Grabby Sponsor</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+  .wrap{display:flex;align-items:center;justify-content:center;width:100%;min-height:112px;padding:8px}
+  .card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;background:#fff;border:1.5px solid #e4e4e7;text-decoration:none;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .card:active{transform:scale(.99)}
+  .img{width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid #e4e4e7;flex:0 0 auto;display:none}
+  .txt{flex:1 1 auto;min-width:0}
+  .txt b{display:block;font-size:14px;line-height:1.25;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .txt small{display:block;font-size:12px;color:#52525b;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cta{flex:0 0 auto;background:#111;color:#fff;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;white-space:nowrap}
+  @media (prefers-color-scheme:dark){
+    .card{background:#18181b;border-color:#2e2e34;color:#f4f4f5}
+    .txt small{color:#a1a1aa}
+    .cta{background:#fff;color:#111}
+  }
+  html.dark .card{background:#18181b;border-color:#2e2e34;color:#f4f4f5}
+  html.dark .txt small{color:#a1a1aa}
+  html.dark .cta{background:#fff;color:#111}
+</style>
+<script>if(/[?&]theme=dark\b/.test(location.search))document.documentElement.classList.add('dark');</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="card" id="offerCard" href="https://uplcm.com/4/12377419" target="_blank" rel="noopener noreferrer sponsored">
+    <img class="img" id="offerImg" alt="">
+    <span class="txt">
+      <b id="offerTitle">Sponsored Offer</b>
+      <small id="offerSub">Tap to check today's partner offer — keeps Grabby 100% free.</small>
+    </span>
+    <span class="cta" id="offerCta">Open Offer</span>
+  </a>
+</div>
+<script>
+(function () {
+  var ENDPOINT = 'https://dlpltvlemrmnilsflofn.supabase.co/functions/v1/grabby-messenger';
+  var MONETAG_SCRIPT = 'https://nap5k.com/tag.min.js';
+  var MONETAG_ZONE = '12378282';
+  var q = new URLSearchParams(location.search);
+  var card = document.getElementById('offerCard');
+  var els = {
+    title: document.getElementById('offerTitle'),
+    sub: document.getElementById('offerSub'),
+    cta: document.getElementById('offerCta'),
+    img: document.getElementById('offerImg')
+  };
+  function httpsUrl(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!/^https:\/\//i.test(s) || s.length > 2000) return '';
+    try { return new URL(s).protocol === 'https:' ? s : ''; } catch (e) { return ''; }
+  }
+  function bounded(v, max) {
+    var s = String(v == null ? '' : v).trim();
+    return s && s.length <= max ? s : '';
+  }
+  function applyStructured(ad) {
+    if (!ad) return;
+    var link = httpsUrl(ad.banner_url || ad.direct_link);
+    if (link) card.setAttribute('href', link);
+    var title = bounded(ad.banner_title, 120); if (title) els.title.textContent = title;
+    var sub = bounded(ad.banner_subtitle, 240); if (sub) els.sub.textContent = sub;
+    var cta = bounded(ad.banner_cta, 40); if (cta) els.cta.textContent = cta;
+    var img = httpsUrl(ad.banner_img);
+    if (img) { els.img.setAttribute('src', img); els.img.style.display = 'block'; }
+  }
+  // Only the fixed local Monetag tag is ever executed; never scripts from query or remote config.
+  var tagInjected = false;
+  function injectTag() {
+    if (tagInjected) return;
+    tagInjected = true;
+    var s = document.createElement('script');
+    s.dataset.zone = MONETAG_ZONE;
+    s.src = MONETAG_SCRIPT;
+    (document.body || document.documentElement).appendChild(s);
+  }
+  function parentOrigin() {
+    if (!document.referrer) return '';
+    try {
+      var u = new URL(document.referrer);
+      if (u.origin === 'https://grabbyapp.github.io') return u.origin;
+      if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return u.origin;
+    } catch (e) {}
+    return '';
+  }
+  var qLink = httpsUrl(q.get('link'));
+  if (qLink) card.setAttribute('href', qLink);
+  var qTitle = bounded(q.get('title'), 120); if (qTitle) els.title.textContent = qTitle;
+  var qSub = bounded(q.get('sub'), 240); if (qSub) els.sub.textContent = qSub;
+  var qCta = bounded(q.get('cta'), 40); if (qCta) els.cta.textContent = qCta;
+
+  card.addEventListener('click', function () {
+    try {
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ad_event', kind: 'banner_click' }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+    try {
+      var target = parentOrigin();
+      if (target && window.parent && window.parent !== window) {
+        window.parent.postMessage({ grabbyAdClick: card.href }, target);
+      }
+    } catch (e) {}
+  });
+
+  fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads_config' }) })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.ads && d.ads.enabled) applyStructured(d.ads);
+      injectTag();
+    })
+    .catch(function () { injectTag(); });
+})();
+</script>
+</body>
+</html>
