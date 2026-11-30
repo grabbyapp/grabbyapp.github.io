@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zypher Apps — Download Center</title>
+<meta name="description" content="Download all Zypher apps: Beamy, Grabby, DeskRemote and Study Buddy. Made by Zypher.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 20L35 7L26 34L19 23Z' fill='%23FDE047' stroke='%231A1A2E' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FFF9EC;--ink:#1A1A2E;--card:#ffffff;--accent:#FDE047;--accent2:#38BDF8;
+  --muted:#5A5A75;--line:3px solid var(--ink);--sh:6px 6px 0 var(--ink);
+  --font:'Fredoka','Segoe UI Rounded',ui-rounded,system-ui,-apple-system,sans-serif;
+  --pattern:radial-gradient(rgba(26,26,46,.06) 1.4px,transparent 1.4px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  transition:background-color .7s ease,color .4s ease;
+  background-image:var(--pattern);background-size:20px 20px;overflow-x:hidden;
+}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.hero{text-align:center;padding:84px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--accent2) 0%,var(--bg) 80%);opacity:.35;transition:opacity .7s}
+h1{font-size:clamp(40px,8vw,82px);line-height:1.02;margin:0 0 14px;letter-spacing:-2px}
+h1 em{font-style:normal;position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--accent);z-index:-1;border-radius:10px;transform:rotate(-1deg);transition:background-color .7s}
+.lede{max-width:620px;margin:0 auto 22px;font-size:19px;line-height:1.55;color:var(--muted)}
+.badge{display:inline-block;background:var(--accent);border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:1px;box-shadow:2px 2px 0 var(--ink);margin-bottom:18px;transition:background-color .7s}
+
+/* floating nav */
+.nav{position:sticky;top:12px;z-index:50;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 40px;padding:10px;background:var(--card);border:var(--line);border-radius:999px;box-shadow:var(--sh);width:fit-content;max-width:calc(100% - 24px);transition:background-color .7s}
+.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;transition:background .3s,color .3s}
+.nav a:hover,.nav a.active{background:var(--accent);color:var(--ink)}
+
+/* sections */
+section.app{padding:64px 0;scroll-margin-top:90px}
+.card{background:var(--card);border:var(--line);border-radius:26px;box-shadow:var(--sh);padding:30px;transition:background-color .7s,box-shadow .7s,transform .3s}
+.card:hover{transform:translateY(-4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}
+.app-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.app-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;border:var(--line);background:var(--accent);box-shadow:var(--sh);flex:0 0 auto;transition:background-color .7s}
+.app-title{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.8px}
+.app-tag{display:inline-block;margin:6px 0 0;background:var(--accent2);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:1px}
+.app-desc{font-size:16px;line-height:1.6;color:var(--muted);margin:10px 0 18px}
+.dl{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:var(--line);border-radius:16px;box-shadow:var(--sh);background:var(--accent);color:var(--ink);font:700 17px var(--font);text-decoration:none;transition:transform .15s,box-shadow .15s,background-color .7s;margin:6px 8px 6px 0}
+.dl:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.dl:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.dl.secondary{background:var(--card)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.feat{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;transition:background-color .7s}
+.feat b{display:block;margin-bottom:4px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:40px 16px;margin-top:40px;transition:background-color .7s}
+footer .heart{color:#FF6B6B}
+footer a{color:var(--accent)}
+
+/* floating shapes */
+.shape{position:fixed;pointer-events:none;z-index:-1;opacity:.18;transition:opacity .7s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}}
+.shape{animation:floaty 6s ease-in-out infinite}
+
+@media (max-width:640px){.card{padding:22px}.dl{width:100%;justify-content:center;margin:6px 0}.hero{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="theme-beamy">
+<div class="shape" style="top:12%;left:6%;width:90px;height:90px;border-radius:50%;background:var(--accent)"></div>
+<div class="shape" style="top:60%;right:8%;width:120px;height:120px;border-radius:24px;background:var(--accent2);animation-delay:-2s"></div>
+
+<nav class="nav" id="nav">
+  <a href="#beamy">Beamy</a>
+  <a href="#grabby">Grabby</a>
+  <a href="#deskremote">DeskRemote</a>
+  <a href="#studybuddy">Study Buddy</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">✦ MADE BY ZYPHER · FREE DOWNLOADS</span>
+    <h1>Zypher <em>Apps</em></h1>
+    <p class="lede">One place for every Zypher app. Scroll down — each one brings its own look and feel. Pick what you need, tap download, and you're done.</p>
+  </header>
+
+  <!-- BEAMY -->
+  <section class="app" id="beamy" data-theme="beamy">
+    <div class="card">
+      <div class="app-head">
+        <div class="app-ic">✈️</div>
+        <div>
+          <h2 class="app-title">Beamy</h2>
+          <span class="app-tag">WINDOWS PC · OFFLINE</span>
+        </div>
+      </div>
+      <p class="app-desc">Send full-quality photos, huge videos and any file between your Windows PC and phone over Wi-Fi. No compression, no internet, no sign-up. Includes Far Away Drop for sending to anyone, anywhere.</p>
+      <a class="dl" href="https://github.com/grabbyapp/beamy-app/releases/latest/download/Beamy.zip">⬇ Download Beamy (ZIP)</a>
+      <div class="features">
+        <div class="feat"><b>One-scan pairing</b>QR code, works on iPhone & Android</div>
+        <div class="feat"><b>Full quality</b>Multi-GB videos, resumable chunks</div>
+        <div class="feat"><b>Far Away Drop</b>Temporary link with optional PIN</div>
+        <div class="feat"><b>Auto-update</b>Updates itself, keeps your data</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRABBY -->
+  <section class="app" id="grabby" data-theme="grabby">
+    <div class="card">
+      <div class="app-head">
+        <div class="app-ic">🎬</div>
+        <div>
+          <h2 class="app-title">Grabby</h2>
+          <span class="app-tag">ANDROID · WINDOWS</span>
+        </div>
+      </div>
+      <p class="app-desc">Save any video in HD from Facebook, Instagram, TikTok, X and YouTube as MP4 or MP3. Tap Share → Grabby in any app and the video downloads in HD.</p>
+      <a class="dl" href="https://github.com/grabbyapp/grabby/releases/latest/download/Grabby.apk">⬇ Download Grabby (APK)</a>
+      <a class="dl secondary" href="https://github.com/grabbyapp/grabby/releases/latest/download/Grabby-Windows.exe">⬇ Download for Windows</a>
+      <div class="features">
+        <div class="feat"><b>HD quality</b>MP4 or MP3, your choice</div>
+        <div class="feat"><b>Share target</b>Works from any app</div>
+        <div class="feat"><b>Fast</b>Direct download, no watermark</div>
+        <div class="feat"><b>Free</b>No account needed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESKREMOTE -->
+  <section class="app" id="deskremote" data-theme="deskremote">
+    <div class="card">
+      <div class="app-head">
+        <div class="app-ic">📱➡️💻</div>
+        <div>
+          <h2 class="app-title">DeskRemote</h2>
+          <span class="app-tag">WINDOWS PC · PHONE REMOTE</span>
+        </div>
+      </div>
+      <p class="app-desc">Control your Windows PC from your phone over Wi-Fi. Turn your phone into a wireless remote — no internet, no cables.</p>
+      <a class="dl" href="https://github.com/grabbyapp/deskremote/releases/latest/download/DeskRemote-Setup.exe">⬇ Download DeskRemote (Installer)</a>
+      <a class="dl secondary" href="https://github.com/grabbyapp/deskremote/releases/latest/download/DeskRemote.exe">⬇ Portable version</a>
+      <div class="features">
+        <div class="feat"><b>Wi-Fi only</b>No internet required</div>
+        <div class="feat"><b>Easy setup</b>Install and pair in seconds</div>
+        <div class="feat"><b>Low latency</b>Instant response</div>
+        <div class="feat"><b>Free</b>Made by Zypher</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY BUDDY -->
+  <section class="app" id="studybuddy" data-theme="studybuddy">
+    <div class="card">
+      <div class="app-head">
+        <div class="app-ic">📚</div>
+        <div>
+          <h2 class="app-title">Study Buddy</h2>
+          <span class="app-tag">ANDROID · STUDENTS</span>
+        </div>
+      </div>
+      <p class="app-desc">Scan your notes into flashcards and quizzes, with a surprise study alarm and LET review. Free for every student.</p>
+      <a class="dl" href="https://github.com/grabbyapp/studybuddy-app/releases/latest/download/StudyBuddy.apk">⬇ Download Study Buddy (APK)</a>
+      <div class="features">
+        <div class="feat"><b>Scan notes</b>Turn photos into flashcards</div>
+        <div class="feat"><b>Quizzes</b>Test yourself instantly</div>
+        <div class="feat"><b>Study alarm</b>Surprise reminders</div>
+        <div class="feat"><b>LET review</b>Built for reviewers</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div style="font-size:22px">Made by <b>Zypher</b> <span class="heart">♥</span></div>
+  <div style="opacity:.7;font-size:13px;margin-top:8px">All apps are free. · <a href="https://github.com/grabbyapp">GitHub</a></div>
+</footer>
+
+<script>
+const themes = {
+  beamy: { bg:'#FFF9EC', ink:'#1A1A2E', card:'#ffffff', accent:'#FDE047', accent2:'#38BDF8', muted:'#5A5A75', pattern:'radial-gradient(rgba(26,26,46,.06) 1.4px,transparent 1.4px)', size:'20px 20px' },
+  grabby: { bg:'#ffffff', ink:'#111111', card:'#f7f7f7', accent:'#fff4b0', accent2:'#111111', muted:'#555555', pattern:'none', size:'auto' },
+  deskremote: { bg:'#38BDF8', ink:'#1A1A2E', card:'#ffffff', accent:'#FDE047', accent2:'#ffffff', muted:'#1A1A2E', pattern:'radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.5px)', size:'24px 24px' },
+  studybuddy: { bg:'#eff6ff', ink:'#1e3a8a', card:'#ffffff', accent:'#2563eb', accent2:'#3b82f6', muted:'#1e40af', pattern:'radial-gradient(rgba(37,99,235,.08) 1.6px,transparent 2px)', size:'22px 22px' },
+};
+function applyTheme(name){
+  const t = themes[name] || themes.beamy;
+  const r = document.documentElement.style;
+  r.setProperty('--bg', t.bg);
+  r.setProperty('--ink', t.ink);
+  r.setProperty('--card', t.card);
+  r.setProperty('--accent', t.accent);
+  r.setProperty('--accent2', t.accent2);
+  r.setProperty('--muted', t.muted);
+  r.setProperty('--pattern', t.pattern);
+  document.body.style.backgroundColor = t.bg;
+  document.body.style.backgroundImage = t.pattern;
+  document.body.style.backgroundSize = t.size;
+  document.body.className = 'theme-' + name;
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + name));
+}
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const name = e.target.getAttribute('data-theme');
+      if (name) applyTheme(name);
+    }
+  });
+}, { threshold: 0.35, rootMargin: '-10% 0px -40% 0px' });
+document.querySelectorAll('section.app').forEach(s => io.observe(s));
+// initial
+applyTheme('beamy');
+
+// smooth nav active on click
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    const id = a.getAttribute('href').slice(1);
+    applyTheme(id);
+  });
+});
+</script>
+</body>
+</html>
