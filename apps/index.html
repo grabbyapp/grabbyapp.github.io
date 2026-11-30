@@ -40,7 +40,8 @@ section.app{padding:64px 0;scroll-margin-top:90px}
 .card:hover{transform:translateY(-4px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}
 .app-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-.app-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;border:var(--line);background:var(--accent);box-shadow:var(--sh);flex:0 0 auto;transition:background-color .7s}
+.app-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;border:var(--line);background:var(--accent);box-shadow:var(--sh);flex:0 0 auto;transition:background-color .7s;overflow:hidden}
+.app-ic img{width:44px;height:44px;object-fit:contain}
 .app-title{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.8px}
 .app-tag{display:inline-block;margin:6px 0 0;background:var(--accent2);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:1px}
 .app-desc{font-size:16px;line-height:1.6;color:var(--muted);margin:10px 0 18px}
@@ -86,7 +87,7 @@ footer a{color:var(--accent)}
   <section class="app" id="beamy" data-theme="beamy">
     <div class="card">
       <div class="app-head">
-        <div class="app-ic">✈️</div>
+        <div class="app-ic"><img src="https://raw.githubusercontent.com/grabbyapp/beamy/main/beamy-icon.png" alt="Beamy"></div>
         <div>
           <h2 class="app-title">Beamy</h2>
           <span class="app-tag">WINDOWS PC · OFFLINE</span>
@@ -107,7 +108,7 @@ footer a{color:var(--accent)}
   <section class="app" id="grabby" data-theme="grabby">
     <div class="card">
       <div class="app-head">
-        <div class="app-ic">🎬</div>
+        <div class="app-ic"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='18' width='72' height='74' rx='36' fill='white' stroke='black' stroke-width='7'/%3E%3Ccircle cx='38' cy='50' r='8'/%3E%3Ccircle cx='62' cy='50' r='8'/%3E%3Cpath d='M50 18V4' stroke='black' stroke-width='7'/%3E%3C/svg%3E" alt="Grabby"></div>
         <div>
           <h2 class="app-title">Grabby</h2>
           <span class="app-tag">ANDROID · WINDOWS</span>
@@ -129,7 +130,7 @@ footer a{color:var(--accent)}
   <section class="app" id="deskremote" data-theme="deskremote">
     <div class="card">
       <div class="app-head">
-        <div class="app-ic">📱➡️💻</div>
+        <div class="app-ic"><img src="https://raw.githubusercontent.com/grabbyapp/deskremote/main/deskremote.ico" alt="DeskRemote"></div>
         <div>
           <h2 class="app-title">DeskRemote</h2>
           <span class="app-tag">WINDOWS PC · PHONE REMOTE</span>
@@ -151,7 +152,7 @@ footer a{color:var(--accent)}
   <section class="app" id="studybuddy" data-theme="studybuddy">
     <div class="card">
       <div class="app-head">
-        <div class="app-ic">📚</div>
+        <div class="app-ic"><img src="https://raw.githubusercontent.com/grabbyapp/studybuddy-app/main/icon.svg" alt="Study Buddy"></div>
         <div>
           <h2 class="app-title">Study Buddy</h2>
           <span class="app-tag">ANDROID · STUDENTS</span>
